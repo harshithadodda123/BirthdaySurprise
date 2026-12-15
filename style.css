@@ -1,0 +1,571 @@
+
+/* MAIN BACKGROUND - OTHER PAGES */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #dbeafe);
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+    color: #68404f;
+}
+
+/* LOGIN AND WELCOME BOXES */
+.welcome {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px;
+    border: 2px solid #f3c6d5;
+    border-radius: 18px;
+    box-shadow: 0 0 15px rgba(214, 51, 132, 0.2);
+    width: 350px;
+    max-width: 90%;
+    box-sizing: border-box;
+    margin: 100px auto;
+    color: #68404f;
+    animation: boxGlow 2s infinite alternate;
+}
+
+@keyframes boxGlow {
+    from { box-shadow: 0 0 10px #f3c6d5; }
+    to { box-shadow: 0 0 25px #d63384; }
+}
+
+h1 { color: #d63384; }
+h2 { color: #c94d7d; }
+
+/* INPUT FIELDS */
+input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin: 15px auto;
+    border: 1px solid pink;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* BUTTONS */
+button {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+}
+
+button:hover { background: #ad286b; }
+#error { color: red; }
+
+/* ALL OTHER PAGES */
+.page {
+    display: none;
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* CAKE */
+.cake {
+    margin: 40px auto;
+    width: 220px;
+    animation: appear 1s ease;
+}
+
+.candles {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.cake-top {
+    width: 150px;
+    height: 35px;
+    background: #ff91b5;
+    border-radius: 50%;
+    margin: auto;
+}
+
+.cake-middle {
+    width: 190px;
+    height: 45px;
+    background: #e96c9b;
+    border-radius: 12px;
+    margin: -5px auto 0;
+}
+
+.cake-bottom {
+    width: 220px;
+    height: 50px;
+    background: #c94d7d;
+    border-radius: 12px 12px 20px 20px;
+}
+
+.cake.cut { animation: cut 1s ease forwards; }
+
+@keyframes cut {
+    50% { transform: rotate(-8deg) scale(1.08); }
+    100% { transform: rotate(5deg) scale(0.95); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* PHOTOS GALLERY */
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.photo-gallery img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* SLIDESHOW */
+.photo-gallery.slideshow { display: block; }
+
+.photo-gallery.slideshow img {
+    display: none;
+    margin: auto;
+    animation: photoAppear 1s ease;
+}
+
+.photo-gallery.slideshow img.active { display: block; }
+
+@keyframes photoAppear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* MEMORY QUOTE */
+#memoryQuote {
+    color: #d63384;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1.6;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 20px;
+    animation: quoteAppear 2s ease;
+}
+
+@keyframes quoteAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ENVELOPE */
+.envelope {
+    font-size: 60px;
+    background: transparent;
+    padding: 10px;
+}
+
+/* LETTER PAPER */
+.letter-paper {
+    background: #fff8f0;
+    width: 85%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    border: 2px solid #f3c6d5;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(150, 70, 100, 0.2);
+    text-align: left;
+    line-height: 1.8;
+    color: #68404f;
+    animation: letterOpen 1.5s ease;
+}
+
+.letter-paper h2,
+.letter-paper h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    text-align: center;
+    color: #d63384;
+}
+
+.letter-paper p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 2;
+}
+
+@keyframes letterOpen {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.signature {
+    text-align: center;
+    color: #d63384;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 50%, 100% { transform: scale(1); }
+    25%, 75% { transform: scale(1.3); }
+}
+
+/* FLOATING HEARTS */
+#floatingHearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 24px;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* FUNNY BIRTHDAY MESSAGE */
+.funny-message {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #d63384;
+    animation: bounceMessage 2s infinite;
+}
+
+@keyframes bounceMessage {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* CONFETTI */
+#confettiContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* FLYING BALLOONS */
+#balloonContainer {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    display: none;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 50;
+}
+
+#balloonContainer span {
+    font-size: 45px;
+    animation: balloonFly 8s ease-in infinite;
+}
+
+#balloonContainer span:nth-child(2) { animation-delay: 1s; }
+#balloonContainer span:nth-child(3) { animation-delay: 2s; }
+#balloonContainer span:nth-child(4) { animation-delay: 3s; }
+#balloonContainer span:nth-child(5) { animation-delay: 4s; }
+
+@keyframes balloonFly {
+    0% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-50vh) rotate(10deg); }
+    100% { transform: translateY(-110vh) rotate(-10deg); }
+}
+
+#balloonContainer.show { display: flex; }
+
+/* SURPRISE POPUP */
+#extraSurprise {
+    background: #fff0f5;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    animation: surprisePop 0.8s ease;
+}
+
+@keyframes surprisePop {
+    0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    70% { transform: scale(1.1) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* CLOSE BUTTON */
+#finalPage button:last-child {
+    background: linear-gradient(45deg, #ff4d6d, #ff9a76);
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+    transition: 0.3s ease;
+}
+
+#finalPage button:last-child:hover {
+    transform: scale(1.12) rotate(-3deg);
+}
+
+/* CANDLE BLOW OUT */
+.candles span {
+    display: inline-block;
+    transition: 0.5s ease;
+}
+
+.cake.cut .candles span {
+    opacity: 0;
+    transform: translateY(-25px) scale(0.5);
+    filter: grayscale(1);
+}
+
+/* CAKE CONFETTI */
+#cakeConfetti {
+    position: relative;
+    width: 100%;
+    height: 0;
+    pointer-events: none;
+}
+
+.cake-confetti-piece {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: cakeBurst 1.8s ease-out forwards;
+}
+
+@keyframes cakeBurst {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* CAKE SLICE */
+.cake-slice {
+    font-size: 45px;
+    opacity: 0;
+    transform: translateX(0) scale(0.5);
+    margin-top: 10px;
+}
+
+.cake.cut .cake-slice { animation: sliceMove 1.5s ease forwards; }
+
+@keyframes sliceMove {
+    0% { opacity: 0; transform: translateX(0) scale(0.5); }
+    50% { opacity: 1; transform: translateX(60px) scale(1.2); }
+    100% { opacity: 1; transform: translateX(100px) scale(1); }
+}
+
+/* ==================================
+   GAMING BACKGROUND - LOGIN ONLY
+================================== */
+
+#loginPage.login-bg {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    background: rgba(8, 15, 40, 0.92);
+    border: 2px solid #00eaff;
+    box-shadow: 0 0 15px #00eaff, 0 0 35px rgba(0, 234, 255, 0.3);
+    color: white;
+    animation: loginGlow 2s infinite alternate;
+}
+
+@keyframes loginGlow {
+    from { box-shadow: 0 0 10px #00eaff; }
+    to { box-shadow: 0 0 25px #00eaff, 0 0 40px #0066ff; }
+}
+
+/* Gaming background behind login box */
+#loginPage.login-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(circle at center, #172554, #050816 75%);
+}
+
+/* Neon laser shapes */
+#loginPage.login-bg::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(120deg, transparent 45%, rgba(0,234,255,0.35) 50%, transparent 55%),
+        linear-gradient(300deg, transparent 45%, rgba(168,85,247,0.3) 50%, transparent 55%);
+    background-size: 250% 250%;
+    animation: laserBackground 8s linear infinite;
+}
+
+@keyframes laserBackground {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+/* FLOATING GAME ICONS */
+#loginPage .game-animation {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#loginPage .game-animation span {
+    position: absolute;
+    font-size: 35px;
+    animation: gameFloat 8s ease-in-out infinite;
+}
+
+#loginPage .game-animation span:nth-child(1) { left: 10%; top: 15%; }
+#loginPage .game-animation span:nth-child(2) { left: 80%; top: 20%; animation-delay: 1s; }
+#loginPage .game-animation span:nth-child(3) { left: 20%; top: 75%; animation-delay: 2s; }
+#loginPage .game-animation span:nth-child(4) { left: 85%; top: 70%; animation-delay: 3s; }
+#loginPage .game-animation span:nth-child(5) { left: 50%; top: 10%; animation-delay: 4s; }
+#loginPage .game-animation span:nth-child(6) { left: 70%; top: 85%; animation-delay: 2s; }
+
+@keyframes gameFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-35px) rotate(20deg); }
+}
+
+/* GAMING LOGIN TEXT */
+#loginPage h1 {
+    color: #00eaff;
+    font-size: 30px;
+    text-shadow: 0 0 10px #00eaff, 0 0 25px #0077ff;
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 0 0 8px #00eaff; }
+    to { text-shadow: 0 0 25px #00eaff, 0 0 40px #7c3aed; }
+}
+
+#loginPage h2 { color: #ffffff; }
+
+/* GAMING INPUTS */
+#loginPage input {
+    position: relative;
+    z-index: 2;
+    background: #0b1535;
+    color: white;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,234,255,0.3);
+    outline: none;
+    pointer-events: auto;
+}
+
+#loginPage input::placeholder { color: #a5b4d4; }
+
+#loginPage input:focus {
+    box-shadow: 0 0 15px #00eaff;
+    border-color: #ffffff;
+}
+
+/* GAMING LOGIN BUTTON */
+#loginPage button {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 35px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 0 12px #00d4ff;
+    transition: 0.3s;
+}
+
+#loginPage button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #00d4ff, 0 0 40px #0066ff;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .welcome {
+        width: 90%;
+        padding: 25px 18px;
+        margin: 60px auto;
+    }
+
+    .page {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+
+    .letter-paper {
+        width: 90%;
+        padding: 18px;
+        box-sizing: border-box;
+    }
+
+    .letter-paper p { font-size: 14px; }
+
+    .photo-gallery img {
+        max-width: 85%;
+        height: 220px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    #balloonContainer span { font-size: 30px; }
+    .funny-message { font-size: 15px; }
+}

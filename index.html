@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="birthdayMusic" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- LOGIN PAGE -->
+    <div class="welcome login-bg" id="loginPage">
+
+        <div class="game-animation">
+            <span>🎮</span>
+            <span>🕹️</span>
+            <span>🪙</span>
+            <span>🎯</span>
+            <span>👾</span>
+            <span>🎲</span>
+        </div>
+
+        <h1>A Special Surprise ❤️</h1>
+        <h2>Welcome Hemu! 🎁</h2>
+
+        <input type="text" id="username" placeholder="Enter your username">
+
+        <input type="password" id="password" placeholder="Enter your password">
+
+        <button type="button" onclick="login()">START GAME ▶</button>
+
+        <p id="error"></p>
+    </div>
+
+    <!-- WELCOME PAGE -->
+    <div class="welcome" id="surprisePage" style="display:none;">
+
+        <h1>Welcome Shiva Teja!🥳❤️</h1>
+        <h2>Your Birthday Surprise is Waiting!</h2>
+        <p>Get ready for something special...</p>
+
+        <button type="button" onclick="showCake()">NEXT ❤️</button>
+    </div>
+
+    <!-- CAKE PAGE -->
+    <div class="page" id="cakePage">
+
+        <h1>Happy Birthday Hemu! 🎂❤️</h1>
+        <h2>Close your eyes and Make a Wish! ✨</h2>
+
+        <div class="cake" id="cake">
+            <div id="cakeConfetti"></div>
+
+            <div class="candles" id="candles">
+                <span>🕯️</span>
+                <span>🕯️</span>
+                <span>🕯️</span>
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-bottom"></div>
+            <div class="cake-slice" id="cakeSlice">🍰</div>
+        </div>
+
+        <p id="wishMessage">Make a beautiful wish! ❤️</p>
+
+        <button type="button" id="okButton" onclick="cutCake()">OK ❤️</button>
+
+        <button type="button" id="nextButton" onclick="showPhotos()" style="display:none;">
+            NEXT ➜
+        </button>
+    </div>
+
+    <!-- PHOTOS PAGE -->
+    <div class="page" id="photoPage">
+
+        <h1>Our Beautiful Memories 📸❤️</h1>
+        <h2>Some moments are forever special!</h2>
+
+        <p id="memoryQuote" style="display:none;">
+            Not just my brother, but my forever best friend. Every memory with you is a little piece of happiness I'll always cherish! ❤️
+        </p>
+
+        <div class="photo-gallery" id="photoGallery">
+            <img src="images/1.jpeg" alt="Memory 1">
+            <img src="images/2.jpeg" alt="Memory 2">
+            <img src="images/3.jpeg" alt="Memory 3">
+            <img src="images/4.jpeg" alt="Memory 4">
+            <img src="images/5.jpeg" alt="Memory 5">
+            <img src="images/6.jpeg" alt="Memory 6">
+        </div>
+
+        <button type="button" onclick="showLetter()">NEXT ❤️</button>
+    </div>
+
+    <!-- LETTER PAGE -->
+    <div class="page" id="letterPage">
+
+        <div id="floatingHearts"></div>
+
+        <h1>A Letter For You 💌</h1>
+
+        <button type="button" class="envelope" onclick="openLetter()">💌</button>
+
+        <p id="envelopeMessage">Click the envelope to open your letter!</p>
+
+        <div id="letterContent" class="letter-paper" style="display:none;">
+
+            <h2>My  dear Hemu ❤️</h2>
+
+            <p>Happy Birthday to someone truly special! 🎂</p>
+
+            <p>
+                May all the dreams you wish for come true soon.
+                I feel so lucky and grateful to have you as my brother
+                and best friend. Even though the time I got to spend
+                with you in Hyderabad was short, those moments will
+                always be very special to me. ❤️
+            </p>
+
+            <p>
+                You are a sweet soul, super loyal, and my rock.
+                I'm truly grateful to have you in my life.
+            </p>
+
+            <p>
+                May this year bring you countless beautiful moments,
+                endless happiness, and wonderful memories.
+            </p>
+
+            <p>Here's to celebrating you today and always! 🎉</p>
+            <p>Once again, Happy Birthday!</p>
+            <p>With lots of love and best wishes, 💝</p>
+
+            <h2 class="signature">
+                Harshitha <span class="heart">❤️</span>
+            </h2>
+        </div>
+
+        <button type="button" id="letterNextButton" onclick="showFinal()" style="display:none;">
+            NEXT ❤️
+        </button>
+    </div>
+
+    <!-- FINAL PAGE -->
+    <div class="page" id="finalPage">
+
+        <div id="confettiContainer"></div>
+
+        <div id="balloonContainer">
+            <span>🎈</span>
+            <span>🎈</span>
+            <span>🎈</span>
+            <span>🎈</span>
+            <span>🎈</span>
+        </div>
+
+        <h1>Once Again, Happy Birthday! 🎂</h1>
+        <h2>Enjoy Your Day! 🌷</h2>
+
+        <p class="funny-message">
+            Congratulations! You're officially one year more awesome… and one year older! 😂
+        </p>
+
+        <p>Always keep smiling and be the wonderful person you are! ♡</p>
+        <p>With lotss of love,</p>
+
+        <h2>Your Sister & Best Friend</h2>
+        <h1>Harshitha ❤️</h1>
+
+        <button type="button" onclick="showSurprise()">ONE MORE SURPRISE? 🎁</button>
+
+        <div id="extraSurprise" style="display:none;">
+            <h2>Surprise! 😂🎉</h2>
+            <p>You're stuck with me as your sister and best friend forever! No returns, no exchanges! 🤣❤️</p>
+        </div>
+
+        <button type="button" onclick="closeWebsite()">CLOSE ♡</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
